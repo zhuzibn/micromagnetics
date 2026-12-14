@@ -1,0 +1,30 @@
+// Independent equilibrium check of DMI boundary chirality, at zero bias/current.
+SetGridSize(32, 32, 1)
+SetCellSize(50e-9/32, 50e-9/32, 1.2e-9)
+SetPBC(0, 0, 0)
+OpenBC = false
+Msat = 1e6
+Aex = 13e-12
+Ku1 = 7.5e5
+AnisU = vector(0, 0, 1)
+alpha = 0.01
+Temp = 0
+GammaLL = 1.760859644e11
+J = vector(0, 0, 0)
+B_ext = vector(0, 0, 0)
+DisableZhangLiTorque = true
+DisableSlonczewskiTorque = true
+OutputFormat = OVF2_TEXT
+
+Dind = 0.5e-3
+m = uniform(0, 0, 1)
+Relax()
+SaveAs(m, "positive_d")
+Dind = -0.5e-3
+m = uniform(0, 0, 1)
+Relax()
+SaveAs(m, "negative_d")
+Dind = 0
+m = uniform(0, 0, 1)
+Relax()
+SaveAs(m, "zero_d")

@@ -1,0 +1,44 @@
+// Single-cell SOT test: analytical rates and one short physical integration step.
+SetGridSize(1, 1, 1)
+tF := 1.2e-9
+SetCellSize(50e-9, 50e-9, tF)
+Msat = 1e6
+Aex = 0
+Ku1 = 0
+Dind = 0
+EnableDemag = false
+B_ext = vector(0, 0, 0)
+Temp = 0
+alpha = 0.01
+GammaLL = 1.760859644e11
+DisableZhangLiTorque = true
+DisableSlonczewskiTorque = false
+FixedLayerPosition = FIXEDLAYER_TOP
+FixedLayer = vector(0, 1, 0)
+FreeLayerThickness = tF
+Lambda = 1
+Pol = 1
+EpsilonPrime = 0
+OutputFormat = OVF2_TEXT
+SetSolver(5)
+FixDt = 1e-16
+
+thetaDL := -0.30
+Jdc := 1.5e12
+TableAdd(J)
+TableAdd(torque)            // torque/GammaLL in T, not d(m)/dt
+m = uniform(0, 0, 1)
+J = vector(0, 0, 0)
+TableSave()
+J = vector(0, 0, thetaDL*Jdc)
+TableSave()
+Run(1e-16)
+TableSave()
+m = uniform(0, 0, 1)
+J = vector(0, 0, -thetaDL*Jdc)
+TableSave()
+m = uniform(1/sqrt(3), 1/sqrt(3), 1/sqrt(3))
+J = vector(0, 0, thetaDL*Jdc)
+TableSave()
+J = vector(0, 0, 0)
+TableSave()
